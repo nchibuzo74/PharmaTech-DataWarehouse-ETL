@@ -1,0 +1,224 @@
+@echo off
+REM ============================================================================
+REM ETL Pipeline Runner - CORRECTED PATH
+REM Your notebooks are in: C:\Chibz\Drugstoc Files\Drugstoc DataWarehouse ETL\
+REM ============================================================================
+
+REM ============================================================================
+REM CONFIGURATION
+REM ============================================================================
+
+REM CORRECTED: Your scripts are in the subdirectory
+SET SCRIPT_DIR=C:\Chibz\Drugstoc Files\Drugstoc DataWarehouse ETL
+
+REM Your Anaconda path
+SET ANACONDA_PATH=C:\Users\nwank\anaconda3
+
+REM Anaconda environment
+SET CONDA_ENV=base
+
+REM Your 3 Jupyter notebook script names
+SET BRONZE_SCRIPT=ddl_bronze_sales.ipynb
+SET STAGING_SCRIPT=incremental_load_staging_sales.ipynb
+SET SILVER_SCRIPT=ddl_silver_sales.ipynb
+
+REM Log directory (in parent folder)
+SET LOG_DIR=C:\Chibz\Drugstoc Files\logs
+
+REM ============================================================================
+REM SETUP
+REM ============================================================================
+
+if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
+
+SET LOG_FILE=%LOG_DIR%\etl_pipeline_%DATE:~-4,4%%DATE:~-7,2%%DATE:~-10,2%.log
+
+cd /d "%SCRIPT_DIR%"
+if %errorlevel% neq 0 (
+    echo ERROR: Could not change to directory: %SCRIPT_DIR%
+    pause
+    exit /b 1
+)
+
+REM ============================================================================
+REM ACTIVATE ANACONDA
+REM ============================================================================
+
+echo Initializing Anaconda...
+echo Initializing Anaconda... >> "%LOG_FILE%"
+
+CALL "%ANACONDA_PATH%\Scripts\activate.bat" "%ANACONDA_PATH%"
+
+if %errorlevel% neq 0 (
+    echo ERROR: Could not activate Anaconda
+    echo Anaconda path: %ANACONDA_PATH%
+    pause
+    exit /b 1
+)
+
+CALL conda activate %CONDA_ENV%
+
+if %errorlevel% neq 0 (
+    echo ERROR: Could not activate environment: %CONDA_ENV%
+    pause
+    exit /b 1
+)
+
+echo Anaconda activated: %CONDA_ENV%
+echo Anaconda activated: %CONDA_ENV% >> "%LOG_FILE%"
+echo.
+
+REM ============================================================================
+REM START ETL PIPELINE
+REM ============================================================================
+
+echo ============================================================ >> "%LOG_FILE%"
+echo Starting ETL Pipeline - 3 Notebooks >> "%LOG_FILE%"
+echo ============================================================ >> "%LOG_FILE%"
+echo Date: %date% >> "%LOG_FILE%"
+echo Time: %time% >> "%LOG_FILE%"
+echo Working Directory: %SCRIPT_DIR% >> "%LOG_FILE%"
+echo. >> "%LOG_FILE%"
+
+echo ============================================================
+echo Starting ETL Pipeline - 3 Notebooks
+echo ============================================================
+echo Date: %date%
+echo Time: %time%
+echo Working Directory: %SCRIPT_DIR%
+echo.
+
+REM ============================================================================
+REM STEP 1: BRONZE LAYER
+REM ============================================================================
+
+echo [1/3] Running Bronze Layer: %BRONZE_SCRIPT%
+echo [1/3] Running Bronze Layer: %BRONZE_SCRIPT% >> "%LOG_FILE%"
+echo.
+
+jupyter nbconvert --to notebook --execute --inplace "%BRONZE_SCRIPT%" >> "%LOG_FILE%" 2>&1
+
+if %errorlevel% neq 0 (
+    echo. >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo ERROR: Bronze layer failed with error code %errorlevel% >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo.
+    echo ============================================================
+    echo ERROR: Bronze layer failed with error code %errorlevel%
+    echo Check log: %LOG_FILE%
+    echo ============================================================
+    echo.
+    CALL conda deactivate
+    pause
+    exit /b 1
+)
+
+echo. >> "%LOG_FILE%"
+echo [OK] Bronze layer completed >> "%LOG_FILE%"
+echo. >> "%LOG_FILE%"
+
+echo.
+echo [OK] Bronze layer completed
+echo.
+
+REM ============================================================================
+REM STEP 2: INCREMENTAL LOAD STAGING
+REM ============================================================================
+
+echo [2/3] Running Incremental Load Staging: %STAGING_SCRIPT%
+echo [2/3] Running Incremental Load Staging: %STAGING_SCRIPT% >> "%LOG_FILE%"
+echo.
+
+jupyter nbconvert --to notebook --execute --inplace "%STAGING_SCRIPT%" >> "%LOG_FILE%" 2>&1
+
+if %errorlevel% neq 0 (
+    echo. >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo ERROR: Incremental load staging failed with error code %errorlevel% >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo.
+    echo ============================================================
+    echo ERROR: Incremental load staging failed with error code %errorlevel%
+    echo Check log: %LOG_FILE%
+    echo ============================================================
+    echo.
+    CALL conda deactivate
+    pause
+    exit /b 1
+)
+
+echo. >> "%LOG_FILE%"
+echo [OK] Incremental load staging completed >> "%LOG_FILE%"
+echo. >> "%LOG_FILE%"
+
+echo.
+echo [OK] Incremental load staging completed
+echo.
+
+REM ============================================================================
+REM STEP 3: SILVER LAYER
+REM ============================================================================
+
+echo [3/3] Running Silver Layer: %SILVER_SCRIPT%
+echo [3/3] Running Silver Layer: %SILVER_SCRIPT% >> "%LOG_FILE%"
+echo.
+
+jupyter nbconvert --to notebook --execute --inplace "%SILVER_SCRIPT%" >> "%LOG_FILE%" 2>&1
+
+if %errorlevel% neq 0 (
+    echo. >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo ERROR: Silver layer failed with error code %errorlevel% >> "%LOG_FILE%"
+    echo ============================================================ >> "%LOG_FILE%"
+    echo.
+    echo ============================================================
+    echo ERROR: Silver layer failed with error code %errorlevel%
+    echo Check log: %LOG_FILE%
+    echo ============================================================
+    echo.
+    CALL conda deactivate
+    pause
+    exit /b 1
+)
+
+echo. >> "%LOG_FILE%"
+echo [OK] Silver layer completed >> "%LOG_FILE%"
+echo. >> "%LOG_FILE%"
+
+echo.
+echo [OK] Silver layer completed
+echo.
+
+REM ============================================================================
+REM SUCCESS
+REM ============================================================================
+
+CALL conda deactivate
+
+echo ============================================================ >> "%LOG_FILE%"
+echo ETL Pipeline Completed Successfully! >> "%LOG_FILE%"
+echo All 3 notebooks executed: >> "%LOG_FILE%"
+echo   1. %BRONZE_SCRIPT% >> "%LOG_FILE%"
+echo   2. %STAGING_SCRIPT% >> "%LOG_FILE%"
+echo   3. %SILVER_SCRIPT% >> "%LOG_FILE%" 
+echo ============================================================ >> "%LOG_FILE%"
+echo Date: %date% >> "%LOG_FILE%"
+echo Time: %time% >> "%LOG_FILE%"
+echo ============================================================ >> "%LOG_FILE%"
+echo. >> "%LOG_FILE%"
+
+echo ============================================================
+echo ETL Pipeline Completed Successfully!
+echo ============================================================
+echo All 3 notebooks executed:
+echo   1. %BRONZE_SCRIPT%
+echo   2. %STAGING_SCRIPT%
+echo   3. %SILVER_SCRIPT%
+echo.
+echo Date: %date%
+echo Time: %time%
+echo Log: %LOG_FILE%
+echo ============================================================
+
+exit /b 0

@@ -1,0 +1,186 @@
+# ==============================
+# Operating System Files
+# ==============================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Python
+# ==============================
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints/
+
+# IPython
+profile_default/
+ipython_config.py
+
+# ==============================
+# Virtual Environments
+# ==============================
+# Virtual environment
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Conda
+.conda/
+conda_envs/
+environments/
+
+# ==============================
+# IDE / Editor
+# ==============================
+# VS Code
+.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+*.iws
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# ==============================
+# Database
+# ==============================
+# PostgreSQL
+*.log
+*.pid
+postgresql/
+postgresql_data/
+pgdata/
+data/
+
+# Database connection files / credentials
+*.pem
+*.key
+*.crt
+*.cer
+connection*.json
+credentials*.json
+config*.json
+secrets*.ini
+.env
+.env.local
+.env.*.local
+
+# ==============================
+# Data Files
+# ==============================
+# Excel and other data files
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.avro
+*.orc
+*.feather
+
+# Raw data extracts
+raw_data/
+extracts/
+downloads/
+
+# ==============================
+# Logs and Temporary Files
+# ==============================
+# Log files
+*.log
+logs/
+*.log.*
+*.logfile
+
+# Temporary files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# ==============================
+# Batch/Shell Scripts (optional)
+# ==============================
+# Only if you want to ignore output files from batch scripts
+# *.out
+# *.err
+
+# ==============================
+# Project Specific
+# ==============================
+# Output files from your ETL processes
+output/
+results/
+exports/
+
+# Notebook outputs (cell outputs)
+# Uncomment if you don't want to commit notebook outputs
+# *.nbconvert.ipynb
+
+# ==============================
+# System
+# ==============================
+# System files
+*.swp
+*.swo
+*~
