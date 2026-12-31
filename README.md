@@ -1,5 +1,7 @@
 # ETL Pipeline Project: Sales & Invoice Data Processing
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 ## 📋 Project Overview
 
 A **batch ETL pipeline** for processing client sales and invoice data from source systems into an analytical database. The pipeline follows a **medallion architecture** (Bronze → Silver → Gold) with incremental data-loading and change-data-capture (CDC) support.
@@ -55,6 +57,7 @@ etl-pipeline/
 └── 📄 Configuration
     ├── .gitignore
     ├── config.env.example
+    ├── LICENSE
     └── README.md
 ```
 
