@@ -9,16 +9,16 @@
 ehthumbs.db
 Thumbs.db
 desktop.ini
+$RECYCLE.BIN/
+*.stackdump
 
 # ==============================
 # Python
 # ==============================
-# Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Distribution / packaging
 .Python
 build/
 develop-eggs/
@@ -44,7 +44,7 @@ wheels/
 pip-log.txt
 pip-delete-this-directory.txt
 
-# Unit test / coverage reports
+# Test / coverage
 htmlcov/
 .tox/
 .nox/
@@ -58,9 +58,11 @@ coverage.xml
 .hypothesis/
 .pytest_cache/
 
-# Jupyter Notebook
+# Jupyter
 .ipynb_checkpoints/
 *.ipynb_checkpoints/
+*.nbconvert.ipynb
+*.executed.ipynb
 
 # IPython
 profile_default/
@@ -69,14 +71,12 @@ ipython_config.py
 # ==============================
 # Virtual Environments
 # ==============================
-# Virtual environment
 venv/
 env/
 ENV/
 env.bak/
 venv.bak/
 
-# Conda
 .conda/
 conda_envs/
 environments/
@@ -84,7 +84,6 @@ environments/
 # ==============================
 # IDE / Editor
 # ==============================
-# VS Code
 .vscode/
 .vscode/*
 !.vscode/settings.json
@@ -93,43 +92,67 @@ environments/
 !.vscode/extensions.json
 *.code-workspace
 
-# PyCharm
 .idea/
 *.iml
 *.iws
 
-# Sublime Text
 *.sublime-workspace
 *.sublime-project
 
 # ==============================
+# Secrets & Credentials
+# ==============================
+# Environment files
+.env
+.env.*
+!.env.example
+config.env
+config.env.*
+!config.env.example
+*.env
+!*.env.example
+
+# Credentials / connection files
+connection*.json
+credentials*.json
+credentials.json
+config.local.json
+config.secrets.json
+*.secret
+*.secrets
+secrets*.ini
+token*.txt
+secret*.txt
+
+# PostgreSQL
+.pgpass
+pgpass.conf
+pg_service.conf
+
+# Cloud
+.aws/
+.azure/
+.gcp/
+*.boto
+
+# Keys / certs
+*.pem
+*.key
+*.crt
+*.cer
+
+# ==============================
 # Database
 # ==============================
-# PostgreSQL
-*.log
 *.pid
 postgresql/
 postgresql_data/
 pgdata/
 data/
 
-# Database connection files / credentials
-*.pem
-*.key
-*.crt
-*.cer
-connection*.json
-credentials*.json
-config*.json
-secrets*.ini
-.env
-.env.local
-.env.*.local
-
 # ==============================
 # Data Files
 # ==============================
-# Excel and other data files
 *.xlsx
 *.xls
 *.csv
@@ -137,50 +160,48 @@ secrets*.ini
 *.avro
 *.orc
 *.feather
-
-# Raw data extracts
 raw_data/
 extracts/
 downloads/
 
 # ==============================
-# Logs and Temporary Files
+# Models & Artifacts
 # ==============================
-# Log files
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+
+# ==============================
+# Power BI
+# ==============================
+*.pbit
+*.pbix
+*.pbids
+
+# ==============================
+# Logs & Temp
+# ==============================
 *.log
-logs/
 *.log.*
 *.logfile
-
-# Temporary files
+logs/
 *.tmp
 *.temp
 tmp/
 temp/
 
 # ==============================
-# Batch/Shell Scripts (optional)
-# ==============================
-# Only if you want to ignore output files from batch scripts
-# *.out
-# *.err
-
-# ==============================
 # Project Specific
 # ==============================
-# Output files from your ETL processes
 output/
 results/
 exports/
 
-# Notebook outputs (cell outputs)
-# Uncomment if you don't want to commit notebook outputs
-# *.nbconvert.ipynb
-
 # ==============================
 # System
 # ==============================
-# System files
 *.swp
 *.swo
 *~
