@@ -1,11 +1,11 @@
 -- ============================================================================
 -- SILVER LAYER COMPLETE SETUP
--- Database: Drugstoc_Pilot_DataWarehouse
+-- Database: <your_database>
 -- Purpose: Transform bronze raw data into clean, business-ready data
 -- Includes: Duplicate handling, proper data types, complete validation
 -- ============================================================================
 
---\c Drugstoc_Pilot_DataWarehouse
+--\c <your_database>
 
 -- ============================================================================
 -- PART 1: DROP EXISTING OBJECTS (Clean slate)
