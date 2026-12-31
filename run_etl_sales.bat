@@ -1,29 +1,35 @@
 @echo off
 REM ============================================================================
-REM ETL Pipeline Runner - CORRECTED PATH
-REM Your notebooks are in: C:\Chibz\Drugstoc Files\Drugstoc DataWarehouse ETL\
+REM ETL Pipeline Runner - SALES
+REM Reads all paths from environment variables / a config file.
+REM See config.env.example for the variables to set before running.
 REM ============================================================================
 
 REM ============================================================================
 REM CONFIGURATION
 REM ============================================================================
 
-REM CORRECTED: Your scripts are in the subdirectory
-SET SCRIPT_DIR=C:\Chibz\Drugstoc Files\Drugstoc DataWarehouse ETL
+REM Load local config (must define SCRIPT_DIR, ANACONDA_PATH, CONDA_ENV, LOG_DIR)
+if not exist "%~dp0config.env" (
+    echo ERROR: config.env not found. Copy config.env.example to config.env and edit it.
+    pause
+    exit /b 1
+)
+for /f "usebackq tokens=1,* delims==" %%A in ("%~dp0config.env") do (
+    if not "%%~A"=="" if not "%%~A:~0,1"=="#" set "%%~A=%%~B"
+)
 
-REM Your Anaconda path
-SET ANACONDA_PATH=C:\Users\nwank\anaconda3
+if "%SCRIPT_DIR%"==""  ( echo ERROR: SCRIPT_DIR not set    & pause & exit /b 1 )
+if "%ANACONDA_PATH%"=="" ( echo ERROR: ANACONDA_PATH not set & pause & exit /b 1 )
+if "%CONDA_ENV%"==""    ( echo ERROR: CONDA_ENV not set    & pause & exit /b 1 )
+if "%LOG_DIR%"==""      ( echo ERROR: LOG_DIR not set      & pause & exit /b 1 )
 
-REM Anaconda environment
-SET CONDA_ENV=base
-
-REM Your 3 Jupyter notebook script names
+REM Notebook names (relative to SCRIPT_DIR)
 SET BRONZE_SCRIPT=ddl_bronze_sales.ipynb
 SET STAGING_SCRIPT=incremental_load_staging_sales.ipynb
 SET SILVER_SCRIPT=ddl_silver_sales.ipynb
 
-REM Log directory (in parent folder)
-SET LOG_DIR=C:\Chibz\Drugstoc Files\logs
+SET LOG_PREFIX=etl_pipeline_sales
 
 REM ============================================================================
 REM SETUP
@@ -31,7 +37,7 @@ REM ============================================================================
 
 if not exist "%LOG_DIR%" mkdir "%LOG_DIR%"
 
-SET LOG_FILE=%LOG_DIR%\etl_pipeline_%DATE:~-4,4%%DATE:~-7,2%%DATE:~-10,2%.log
+SET LOG_FILE=%LOG_DIR%\%LOG_PREFIX%_%DATE:~-4,4%%DATE:~-7,2%%DATE:~-10,2%.log
 
 cd /d "%SCRIPT_DIR%"
 if %errorlevel% neq 0 (
@@ -48,7 +54,6 @@ echo Initializing Anaconda...
 echo Initializing Anaconda... >> "%LOG_FILE%"
 
 CALL "%ANACONDA_PATH%\Scripts\activate.bat" "%ANACONDA_PATH%"
-
 if %errorlevel% neq 0 (
     echo ERROR: Could not activate Anaconda
     echo Anaconda path: %ANACONDA_PATH%
@@ -57,7 +62,6 @@ if %errorlevel% neq 0 (
 )
 
 CALL conda activate %CONDA_ENV%
-
 if %errorlevel% neq 0 (
     echo ERROR: Could not activate environment: %CONDA_ENV%
     pause
@@ -73,7 +77,7 @@ REM START ETL PIPELINE
 REM ============================================================================
 
 echo ============================================================ >> "%LOG_FILE%"
-echo Starting ETL Pipeline - 3 Notebooks >> "%LOG_FILE%"
+echo Starting ETL Pipeline (SALES) - 3 Notebooks >> "%LOG_FILE%"
 echo ============================================================ >> "%LOG_FILE%"
 echo Date: %date% >> "%LOG_FILE%"
 echo Time: %time% >> "%LOG_FILE%"
@@ -81,7 +85,7 @@ echo Working Directory: %SCRIPT_DIR% >> "%LOG_FILE%"
 echo. >> "%LOG_FILE%"
 
 echo ============================================================
-echo Starting ETL Pipeline - 3 Notebooks
+echo Starting ETL Pipeline (SALES) - 3 Notebooks
 echo ============================================================
 echo Date: %date%
 echo Time: %time%
@@ -97,7 +101,6 @@ echo [1/3] Running Bronze Layer: %BRONZE_SCRIPT% >> "%LOG_FILE%"
 echo.
 
 jupyter nbconvert --to notebook --execute --inplace "%BRONZE_SCRIPT%" >> "%LOG_FILE%" 2>&1
-
 if %errorlevel% neq 0 (
     echo. >> "%LOG_FILE%"
     echo ============================================================ >> "%LOG_FILE%"
@@ -117,7 +120,6 @@ if %errorlevel% neq 0 (
 echo. >> "%LOG_FILE%"
 echo [OK] Bronze layer completed >> "%LOG_FILE%"
 echo. >> "%LOG_FILE%"
-
 echo.
 echo [OK] Bronze layer completed
 echo.
@@ -131,7 +133,6 @@ echo [2/3] Running Incremental Load Staging: %STAGING_SCRIPT% >> "%LOG_FILE%"
 echo.
 
 jupyter nbconvert --to notebook --execute --inplace "%STAGING_SCRIPT%" >> "%LOG_FILE%" 2>&1
-
 if %errorlevel% neq 0 (
     echo. >> "%LOG_FILE%"
     echo ============================================================ >> "%LOG_FILE%"
@@ -151,7 +152,6 @@ if %errorlevel% neq 0 (
 echo. >> "%LOG_FILE%"
 echo [OK] Incremental load staging completed >> "%LOG_FILE%"
 echo. >> "%LOG_FILE%"
-
 echo.
 echo [OK] Incremental load staging completed
 echo.
@@ -165,7 +165,6 @@ echo [3/3] Running Silver Layer: %SILVER_SCRIPT% >> "%LOG_FILE%"
 echo.
 
 jupyter nbconvert --to notebook --execute --inplace "%SILVER_SCRIPT%" >> "%LOG_FILE%" 2>&1
-
 if %errorlevel% neq 0 (
     echo. >> "%LOG_FILE%"
     echo ============================================================ >> "%LOG_FILE%"
@@ -185,7 +184,6 @@ if %errorlevel% neq 0 (
 echo. >> "%LOG_FILE%"
 echo [OK] Silver layer completed >> "%LOG_FILE%"
 echo. >> "%LOG_FILE%"
-
 echo.
 echo [OK] Silver layer completed
 echo.
@@ -201,7 +199,7 @@ echo ETL Pipeline Completed Successfully! >> "%LOG_FILE%"
 echo All 3 notebooks executed: >> "%LOG_FILE%"
 echo   1. %BRONZE_SCRIPT% >> "%LOG_FILE%"
 echo   2. %STAGING_SCRIPT% >> "%LOG_FILE%"
-echo   3. %SILVER_SCRIPT% >> "%LOG_FILE%" 
+echo   3. %SILVER_SCRIPT% >> "%LOG_FILE%"
 echo ============================================================ >> "%LOG_FILE%"
 echo Date: %date% >> "%LOG_FILE%"
 echo Time: %time% >> "%LOG_FILE%"
